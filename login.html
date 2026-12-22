@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Login{% endblock %}{% block content %}
+<div class="auth-wrap"><div class="auth-card"><div class="eyebrow">WELCOME BACK</div><h1 class="h2 mb-2">Sign in</h1><p class="text-secondary mb-4">Continue your career journey.</p>
+<form method="post"><label class="form-label">Email address</label><input class="form-control mb-3" type="email" name="email" required><label class="form-label">Password</label><input class="form-control mb-4" type="password" name="password" required><button class="btn btn-primary w-100 btn-lg">Login</button></form>
+<p class="text-center mt-4 mb-0">New to CareerConnect? <a href="{{ url_for('register') }}">Create account</a></p></div></div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}{{ job.title }}{% endblock %}{% block content %}
+<div class="container py-5"><a href="{{ url_for('index') }}" class="text-decoration-none">← Back to jobs</a><div class="detail-card mt-3">
+<div class="company-mark mb-3">{{ job.company[:1]|upper }}</div><span class="job-type">{{ job.job_type }}</span><h1 class="display-6 fw-bold mt-3">{{ job.title }}</h1><h5 class="text-secondary">{{ job.company }}</h5><div class="job-meta my-4"><span>⌖ {{ job.location }}</span><span>₹ {{ job.salary }}</span></div><hr><h4>About this role</h4><p class="description">{{ job.description }}</p>
+{% if current_user and current_user.role == 'seeker' %}
+  {% if already_applied %}<div class="alert alert-success">You have already applied for this role.</div>{% else %}
+  <h4 class="mt-4">Apply for this job</h4><form method="post" enctype="multipart/form-data" action="{{ url_for('apply_job', job_id=job.id) }}"><label class="form-label">Short cover note</label><textarea class="form-control mb-3" name="cover_note" rows="4" placeholder="Tell the recruiter why you're a good fit."></textarea><label class="form-label">Resume (PDF, DOC or DOCX)</label><input class="form-control mb-3" type="file" name="resume" accept=".pdf,.doc,.docx"><button class="btn btn-primary btn-lg">Submit application</button></form>{% endif %}
+{% elif not current_user %}<a class="btn btn-primary btn-lg mt-3" href="{{ url_for('login') }}">Login to apply</a>{% endif %}
+</div></div>
+{% endblock %}

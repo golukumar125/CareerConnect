@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Create account{% endblock %}{% block content %}
+<div class="auth-wrap"><div class="auth-card"><div class="eyebrow">GET STARTED</div><h1 class="h2 mb-2">Create your account</h1><p class="text-secondary mb-4">Join a community of ambitious people and growing teams.</p>
+<form method="post"><label class="form-label">Full name</label><input class="form-control mb-3" name="name" required><label class="form-label">Email address</label><input class="form-control mb-3" type="email" name="email" required><label class="form-label">Password</label><input class="form-control mb-3" type="password" name="password" minlength="8" required><label class="form-label">I want to</label><select class="form-select mb-4" name="role"><option value="seeker">Find a job</option><option value="recruiter">Hire talent</option></select><button class="btn btn-primary w-100 btn-lg">Create account</button></form>
+<p class="text-center mt-4 mb-0">Already registered? <a href="{{ url_for('login') }}">Login</a></p></div></div>
+{% endblock %}
